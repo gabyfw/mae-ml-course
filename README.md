@@ -5,7 +5,7 @@ This repository holds the notebooks and files for the course labs. It is **publi
 ## How to open a notebook
 
 1. Use the link on Canvas, or click an **Open in Colab** badge below. The notebook opens in Google Colab, straight from this repository.
-2. In Colab, choose **File → Save a copy in Drive** and work only in that copy. Changes to the version opened from GitHub are not saved.
+2. In Colab, choose **File → Save a copy in Drive** and work only in that copy. **Changes to the version opened from GitHub are not saved.**
 3. Next time, open your copy from Google Drive → My Drive → Colab Notebooks.
 
 Working locally in Jupyter instead? Download the `.ipynb` file from GitHub, or clone the whole repository:
