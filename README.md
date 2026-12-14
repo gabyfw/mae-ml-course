@@ -29,6 +29,7 @@ git clone https://github.com/gabyfw/mae-ml-course.git
 |---|---|---|
 | Python Bootcamp (Week 1) | `notebooks/bootcamp/PythonBootcamp_Student.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gabyfw/mae-ml-course/blob/main/notebooks/bootcamp/PythonBootcamp_Student.ipynb) |
 | Week 1 S2 Lab: NumPy, pandas and Matplotlib | `notebooks/week01/Week01_S2_Lab_Student.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gabyfw/mae-ml-course/blob/main/notebooks/week01/Week01_S2_Lab_Student.ipynb) |
+| Week 2 S2 Lab: linear regression and gradient descent, in your own module file | `notebooks/week02/Week02_S2_Lab_Student.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gabyfw/mae-ml-course/blob/main/notebooks/week02/Week02_S2_Lab_Student.ipynb) |
 
 ## Reading a repository like this one
 
