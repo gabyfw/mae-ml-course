@@ -16,7 +16,7 @@ import re
 
 import numpy as np
 
-UTILS_VERSION = "2026.1"
+UTILS_VERSION = "2026.2"   # 2026.2: LinearRegressionGD uses alpha and the S1 cost J
 
 _DUE = re.compile(r"Due:\s*Week\s*(\d+)(\s*\(optional\))?")
 
@@ -97,20 +97,21 @@ def check_linear_regression_gd(model_class):
 
     # 1. scikit-learn conventions: __init__ stores the hyperparameters
     try:
-        model = model_class(eta=0.1, n_iter=500, random_state=1)
+        model = model_class(alpha=0.2, n_iter=500, random_state=1)
     except TypeError as err:
-        print(f"NOT YET: {name}(eta=0.1, n_iter=500, random_state=1) failed: {err}")
-        print("  __init__ must accept eta, n_iter and random_state as keyword arguments.")
+        print(f"NOT YET: {name}(alpha=0.2, n_iter=500, random_state=1) failed: {err}")
+        print("  __init__ must accept alpha, n_iter and random_state as keyword arguments.")
+        print("  (Skeleton from before 2026.2? Its __init__ said eta: copy the new one from the course repo.)")
         return False
     try:
         params = model.get_params()
     except Exception as err:   # noqa: BLE001  (show any error to the student)
         print(f"NOT YET: get_params() failed ({type(err).__name__}: {err}).")
         print("  Does the class still inherit from BaseEstimator, and does __init__ store")
-        print("  every argument under its own name (self.eta = eta, and so on)?")
+        print("  every argument under its own name (self.alpha = alpha, and so on)?")
         return False
-    if params.get("eta") != 0.1 or params.get("n_iter") != 500:
-        print("NOT YET: __init__ should store eta and n_iter unchanged (self.eta = eta).")
+    if params.get("alpha") != 0.2 or params.get("n_iter") != 500:
+        print("NOT YET: __init__ should store alpha and n_iter unchanged (self.alpha = alpha).")
         return False
 
     # 2. fit
@@ -155,7 +156,22 @@ def check_linear_regression_gd(model_class):
         print(f"NOT YET: predict should return shape {(X.shape[0],)}, got {np.shape(y_pred)}.")
         return False
 
-    # 5. agreement with scikit-learn
+    # 5. the cost is the S1 cost J = (1/2m) sum((output - y)**2), not the plain mean squared error
+    try:
+        j = model.loss(y, y_pred)
+    except Exception as err:   # noqa: BLE001
+        print(f"NOT YET: loss raised {type(err).__name__}: {err}")
+        return False
+    half_mse = 0.5 * np.mean((y_pred - y) ** 2)
+    if np.isclose(j, 2 * half_mse, rtol=1e-6) and not np.isclose(j, half_mse, rtol=1e-6):
+        print("NOT YET: loss returns the mean squared error. The S1 cost J has a 1/2 in front:")
+        print("  J = (1/2m) * sum((output - y)**2). (Raschka's code reports the plain MSE; we follow S1.)")
+        return False
+    if not np.isclose(j, half_mse, rtol=1e-6):
+        print(f"NOT YET: loss gave {j:.6g}, but J = (1/2m) * sum((output - y)**2) is {half_mse:.6g} here.")
+        return False
+
+    # 6. agreement with scikit-learn
     from sklearn.linear_model import LinearRegression
     ref = LinearRegression().fit(X, y)
     if not np.allclose(model.w_, ref.coef_, atol=1e-3):

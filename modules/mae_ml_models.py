@@ -34,7 +34,7 @@ PyTorch and Scikit-Learn (2022). Chapter and page are given per class.
 import numpy as np
 from sklearn.base import BaseEstimator, ClassifierMixin, RegressorMixin
 
-SKELETON_VERSION = "2026.1"
+SKELETON_VERSION = "2026.2"   # 2026.2: S1 notation (alpha, cost J with 1/2m)
 
 
 # ---------------------------------------------------------------------------
@@ -48,8 +48,9 @@ class LinearRegressionGD(RegressorMixin, BaseEstimator):
 
     Parameters
     ----------
-    eta : float
-        Learning rate.
+    alpha : float
+        Learning rate, alpha in the S1 slides. (Raschka calls it eta and
+        writes his update with a factor 2; his eta is half our alpha.)
     n_iter : int
         Number of passes (epochs) over the training data.
     random_state : int
@@ -65,11 +66,12 @@ class LinearRegressionGD(RegressorMixin, BaseEstimator):
     b_ : ndarray, shape (1,)
         Bias (intercept) after training.
     losses_ : list of float, length n_iter
-        Mean squared error after each epoch.
+        Cost J after each epoch: J = (1/2m) * sum((output - y)**2), half the
+        mean squared error, as in the S1 slides.
     """
 
-    def __init__(self, eta=0.01, n_iter=50, random_state=1, l2=0.0):
-        self.eta = eta
+    def __init__(self, alpha=0.01, n_iter=50, random_state=1, l2=0.0):
+        self.alpha = alpha
         self.n_iter = n_iter
         self.random_state = random_state
         self.l2 = l2
@@ -107,8 +109,9 @@ class LinearRegressionGD(RegressorMixin, BaseEstimator):
         raise NotImplementedError("LinearRegressionGD.activation is due in Week 2. Until then this error is expected.")
 
     def loss(self, y, output):
-        """Loss for one epoch: the mean squared error. From Week 5, add the
-        L2 penalty when l2 > 0. LogisticRegressionGD (Week 3) overrides it.
+        """Cost for one epoch, as in the S1 slides: J = (1/2m) * sum((output - y)**2),
+        which is half the mean squared error. From Week 5, add the L2 penalty
+        when l2 > 0. LogisticRegressionGD (Week 3) overrides it.
 
         Due: Week 2
 
